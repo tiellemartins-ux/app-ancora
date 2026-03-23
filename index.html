@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devocional Âncora</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: { 50: '#f6f7f4', 100: '#eef0ea', 200: '#dce1d4', 300: '#c4ccb8', 400: '#a8b494', 500: '#8d9d76', 600: '#73825e', 700: '#5b674b', 800: '#4a533e', 900: '#3e4535' },
+            sand: { 50: '#faf8f5', 100: '#f3efe8', 200: '#e8e0d4', 300: '#d9ccb8', 400: '#c4b093', 500: '#b09a78', 600: '#9a8264', 700: '#7d6a52', 800: '#685846', 900: '#574a3c' },
+            ocean: { 50: '#f4f7f9', 100: '#e8eff4', 200: '#cddde8', 300: '#a7c4d6', 400: '#7aa7c0', 500: '#5a8da9', 600: '#47738e', 700: '#3a5e74', 800: '#334f61', 900: '#2c4352' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Nunito', sans-serif; }
+    .font-serif { font-family: 'Lora', serif; }
+    html, body { min-height: 100vh; margin: 0; width: 100%; touch-action: manipulation; }
+
+    .card-flip { perspective: 1000px; }
+    .card-flip-inner {
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      position: relative;
+    }
+    .card-flip-inner.flipped { transform: rotateY(180deg); }
+    .card-front, .card-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      height: auto;
+      min-height: 520px;
+      overflow-y: auto !important;
+      display: flex;
+      flex-direction: column;
+      padding: 2.5rem !important;
+      padding-bottom: 3rem;
+      margin-bottom: 20px;
+    }
+    .card-back { transform: rotateY(180deg); position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeInUp 0.5s ease-out forwards; }
+    .animate-delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .animate-delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .animate-delay-3 { animation-delay: 0.3s; opacity: 0; }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .pulse-gentle { animation: gentlePulse 3s ease-in-out infinite; }
+
+    @keyframes checkPop {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+    .check-pop { animation: checkPop 0.4s ease-out; }
+
+    .progress-ring { transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .swipe-hint {
+      animation: swipeHint 2s ease-in-out 1s 2;
+    }
+    @keyframes swipeHint {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    #welcome-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      letter-spacing: 4px;
+    }
+
+    #welcome-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .toast-enter {
+      animation: toastIn 0.3s ease-out forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-exit {
+      animation: toastOut 0.3s ease-in forwards;
+    }
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(20px); }
+    }
+
+    #card-hook {
+      font-size: 1.85rem !important;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    #card-verse {
+      font-size: 1.45rem !important;
+      line-height: 1.5;
+    }
+    #card-reflection {
+      font-size: 1.25rem !important;
+      line-height: 1.6;
+    }
+    #card-prayer {
+      font-size: 1.25rem !important;
+      line-height: 1.6;
+    }
+    #card-action {
+      font-size: 1.25rem !important;
+      line-height: 1.6;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto scrollbar-hide" style="background: linear-gradient(160deg, #f6f7f4 0%, #f3efe8 50%, #f4f7f9 100%);">
+   <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+   <div id="screen-welcome" class="min-h-full w-full flex flex-col justify-between overflow-auto scrollbar-hide" style="background: linear-gradient(180deg, #0f1e2e 0%, #1a2a3a 50%, #0f1e2e 100%);">
+    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at center top, rgba(184,150,96,0.15) 0%, transparent 70%);"></div>
+    <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-5 py-8">
+     <div class="w-8 h-1 rounded-full mb-8" style="background: linear-gradient(90deg, transparent, #b89660, transparent);"></div>
+     <h1 id="welcome-title" class="text-6xl font-bold text-center mb-3" style="color: #d9ccb8;">ÂNCORA</h1>
+     <p id="welcome-subtitle" class="text-2xl text-center mb-8" style="color: #b89660; max-width: 280px;">Reflexões Diárias para Tempos Líquidos</p>
+     <div class="flex justify-center mb-8 mt-4">
+      <i data-lucide="anchor" class="w-40 h-40 text-[#b89660] pulse-gentle" style="filter: drop-shadow(0 0 20px rgba(184,150,96,0.7));"></i>
+     </div>
+     <div class="text-center mb-8">
+      <p class="text-base mb-2" style="color: #c4a876;">Devocional para Jovens e Adultos</p>
+      <p class="text-base mb-4" style="color: #a8956a;">Baseado na Bíblia Sagrada</p>
+      <p class="text-base leading-relaxed" style="color: #9a8b7a;">com tarefas práticas para o seu dia a dia</p>
+     </div>
+    </div>
+    <div class="relative z-10 flex flex-col items-center px-5 pb-6">
+     <p class="text-sm text-center mb-1" style="color: #9a8b7a;">Leitura Fácil e Transformadora</p>
+     <p class="text-sm text-center mb-1" style="color: #8a7b6a;">Inspirado na Espiritualidade Emocional</p>
+     <p class="text-sm text-center mb-6 flex items-center justify-center gap-2" style="color: #7a6b5a;">para uma Jornada de Fé e Propósito <span>✨</span></p>
+     <button id="btn-start-journey" class="px-8 py-4 rounded-xl font-bold text-base uppercase tracking-widest transition-all hover:shadow-lg active:scale-[0.98]" style="background: linear-gradient(135deg, #c4a876, #b89660); color: #0f1e2e; box-shadow: 0 8px 20px rgba(184,150,96,0.3);">Começar Jornada</button>
+    </div>
+   </div>
+   <div id="screen-devotional-home" class="min-h-full w-full flex flex-col hidden">
+    <header class="w-full px-5 pt-8 pb-4">
+     <div class="max-w-lg mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #8d9d76, #5a8da9);">
+        <svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+         <path d="M12 22c0-6-4-8-4-14a4 4 0 118 0c0 6-4 8-4 14z" /><circle cx="12" cy="8" r="1" fill="white" />
+        </svg>
+       </div>
+       <div>
+        <h1 id="devocional-title" class="text-lg font-extrabold text-sage-900 leading-tight">Devocional Âncora</h1>
+        <p id="devocional-subtitle" class="text-xs text-sand-600 font-semibold tracking-wide">31 dias de devoção leve</p>
+       </div>
+      </div>
+      <button id="btn-home" class="flex items-center justify-center w-10 h-10 rounded-xl hover:bg-sage-100 transition-colors text-sage-600 hover:text-sage-800">
+       <i data-lucide="home" style="width:20px;height:20px;"></i>
+      </button>
+     </div>
+    </header>
+    <section class="px-5 pb-4">
+     <div class="max-w-lg mx-auto">
+      <div class="rounded-2xl p-5 relative overflow-hidden" style="background: linear-gradient(135deg, rgba(141,157,118,0.12), rgba(90,141,169,0.1));">
+       <div class="flex items-center justify-between">
+        <div>
+         <p class="text-sm font-bold text-sage-800 mb-1">Seu progresso</p>
+         <p id="progress-text" class="text-3xl font-extrabold text-sage-700">0<span class="text-lg font-bold text-sage-500">/31</span></p>
+         <p id="progress-label" class="text-xs text-sand-600 mt-1 font-semibold">Comece sua caminhada hoje ✨</p>
+        </div>
+        <div class="relative">
+         <svg width="72" height="72" viewbox="0 0 72 72">
+          <circle cx="36" cy="36" r="30" fill="none" stroke="#dce1d4" stroke-width="6" />
+          <circle id="progress-ring" class="progress-ring" cx="36" cy="36" r="30" fill="none" stroke="#8d9d76" stroke-width="6" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="188.5" transform="rotate(-90 36 36)" />
+         </svg>
+         <div class="absolute inset-0 flex items-center justify-center">
+          <span id="progress-percent" class="text-sm font-extrabold text-sage-700">0%</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="px-5 pb-8 flex-1">
+     <div class="max-w-lg mx-auto">
+      <p class="text-xs font-bold text-sage-600 uppercase tracking-wider mb-3">Seus 31 dias</p>
+      <div id="days-grid-devotional" class="grid grid-cols-7 gap-2 auto-rows-max"></div>
+      <div class="mt-8 pt-5 border-t border-sage-200">
+       <button id="btn-reset-all-days" class="w-full py-3 rounded-lg font-semibold text-xs text-sand-600 hover:text-sand-800 hover:bg-sand-50 transition-all flex items-center justify-center gap-2 border border-sand-200">
+        <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i> <span>Refazer Devocional</span>
+       </button>
+      </div>
+     </div>
+    </section>
+   </div>
+   <div id="screen-card" class="min-h-full w-full flex-col hidden overflow-auto scrollbar-hide" style="margin-bottom: 40px; padding-bottom: 120px !important;">
+    <header class="w-full px-5 pt-6 pb-3">
+     <div class="max-w-lg mx-auto flex items-center justify-between">
+      <button id="btn-back-card" class="flex items-center gap-2 text-sage-700 font-bold text-sm hover:text-sage-900 transition-colors">
+       <i data-lucide="arrow-left" style="width:18px;height:18px;"></i> Voltar
+      </button>
+      <span id="card-day-badge" class="text-xs font-bold text-ocean-600 bg-ocean-100 px-3 py-1 rounded-full">Dia 1</span>
+     </div>
+    </header>
+    <section class="px-5 pb-4 flex-1 flex flex-col" style="padding-bottom: 60px;">
+     <div class="max-w-lg mx-auto w-full flex flex-col flex-1">
+      <div class="mb-4 animate-fade-in"><span id="card-theme" class="text-xs font-bold text-sand-600 uppercase tracking-widest">Tema do dia</span></div>
+      <div class="card-flip mb-5 animate-fade-in animate-delay-1 flex-1" style="min-height: 360px;">
+       <div id="card-inner" class="card-flip-inner w-full h-full" style="min-height: 360px;">
+        <div class="card-front w-full rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col" style="background: linear-gradient(145deg, #ffffff 0%, #f6f7f4 100%); border: 1px solid rgba(141,157,118,0.15);">
+         <div class="mb-5">
+          <div class="w-8 h-1 rounded-full bg-sage-400 mb-4"></div>
+          <p id="card-hook" class="text-lg sm:text-xl font-extrabold text-sage-900 leading-snug"></p>
+         </div>
+         <div class="my-5 py-4 px-5 rounded-2xl relative" style="background: linear-gradient(135deg, rgba(90,141,169,0.08), rgba(141,157,118,0.08));">
+          <svg class="absolute top-3 left-4 opacity-20" width="20" height="20" viewbox="0 0 24 24" fill="#5a8da9">
+           <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
+          </svg>
+          <p id="card-verse" class="font-serif text-base sm:text-lg text-ocean-800 leading-relaxed italic pl-4"></p>
+          <p id="card-verse-ref" class="text-xs font-bold text-ocean-500 mt-2 pl-4"></p>
+         </div>
+         <div class="flex-1"></div>
+         <div class="flex items-center justify-center gap-2 mt-6 swipe-hint">
+          <i data-lucide="hand" style="width:14px;height:14px;" class="text-sand-400"></i> <span class="text-xs font-semibold text-sand-400">Toque para ver a reflexão</span>
+         </div>
+        </div>
+        <div class="card-back w-full rounded-3xl p-6 sm:p-8 shadow-lg overflow-y-auto scrollbar-hide flex flex-col" style="background: linear-gradient(145deg, #ffffff 0%, #f4f7f9 100%); border: 1px solid rgba(90,141,169,0.15);">
+         <div class="mb-5">
+          <div class="flex items-center gap-2 mb-3">
+           <i data-lucide="heart" style="width:14px;height:14px;" class="text-sage-500"></i> <span class="text-xs font-bold text-sage-600 uppercase tracking-wider">Reflexão</span>
+          </div>
+          <p id="card-reflection" class="text-sm sm:text-base text-sage-800 leading-relaxed font-medium"></p>
+         </div>
+         <div class="mb-5 py-3 px-4 rounded-xl bg-sand-50 border border-sand-100">
+          <div class="flex items-center gap-2 mb-2">
+           <svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="#b09a78" stroke-width="2">
+            <path d="M12 2L9 9l-7 1 5 5-1.5 7L12 18l6.5 4L17 15l5-5-7-1z" />
+           </svg><span class="text-xs font-bold text-sand-600 uppercase tracking-wider">Oração</span>
+          </div>
+          <p id="card-prayer" class="text-sm text-sand-700 leading-relaxed font-serif italic"></p>
+         </div>
+         <div class="py-3 px-4 rounded-xl" style="background: linear-gradient(135deg, rgba(141,157,118,0.1), rgba(90,141,169,0.08));">
+          <div class="flex items-center gap-2 mb-2">
+           <i data-lucide="zap" style="width:14px;height:14px;" class="text-sage-600"></i> <span class="text-xs font-bold text-sage-600 uppercase tracking-wider">Micro-ação do dia</span>
+          </div>
+          <p id="card-action" class="text-sm text-sage-800 leading-relaxed font-semibold"></p>
+         </div>
+         <div class="flex items-center justify-center gap-2 mt-4">
+          <i data-lucide="rotate-ccw" style="width:12px;height:12px;" class="text-sand-400"></i> <span class="text-xs font-semibold text-sand-400">Toque para voltar</span>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="flex gap-3 animate-fade-in animate-delay-2 mt-5 pt-5">
+       <button id="btn-mark-done" class="flex-1 py-3.5 rounded-xl font-bold text-sm text-white shadow-md transition-all hover:shadow-lg active:scale-[0.98] flex items-center justify-center gap-2" style="background: linear-gradient(135deg, #8d9d76, #73825e);">
+        <i data-lucide="check-circle" style="width:18px;height:18px;"></i> <span>Concluir dia</span>
+       </button>
+       <button id="btn-action-done" class="py-3.5 px-5 rounded-xl font-bold text-sm border-2 border-ocean-200 text-ocean-600 hover:bg-ocean-50 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+        <i data-lucide="zap" style="width:16px;height:16px;"></i> <span>Ação ✓</span>
+       </button>
+      </div>
+      <div class="flex items-center justify-between mt-5 animate-fade-in animate-delay-3 mb-8">
+       <button id="btn-prev" class="flex items-center gap-1 text-sm font-semibold text-sand-500 hover:text-sand-700 transition-colors disabled:opacity-30">
+        <i data-lucide="chevron-left" style="width:16px;height:16px;"></i> Anterior
+       </button>
+       <div id="card-dots" class="flex gap-1"></div>
+       <button id="btn-next" class="flex items-center gap-1 text-sm font-semibold text-sage-600 hover:text-sage-800 transition-colors disabled:opacity-30">
+        Próximo <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
+       </button>
+      </div>
+     </div>
+    </section>
+   </div>
+  </div>
+
+  <script>
+// =====================================================
+// 31-DAY DEVOTIONAL DATA
+// =====================================================
+const DEVOTIONALS = [
+  {
+    day: 1,
+    theme: "Vencendo a ansiedade de segunda-feira",
+    hook: "Aquele nó no estômago que aparece no domingo à noite? Ele não define sua semana.",
+    verse: "Não andem ansiosos por coisa alguma, mas em tudo, pela oração e súplicas, com ação de graças, apresentem seus pedidos a Deus.",
+    verseRef: "Filipenses 4:6",
+    reflection: "Olha, segunda-feira pesa. É o alarme cedo, a lista de tarefas, o trânsito. Mas sabe o que é real? Deus não espera você resolver tudo sozinho. Ele não olha pra sua agenda lotada e diz \"se vira\". Ele diz: me conta. Me passa esse peso. Antes do café, antes do e-mail, antes de qualquer coisa — Ele já tá ali, esperando você respirar e dizer \"me ajuda\".",
+    prayer: "Pai, essa semana ainda nem começou e eu já tô cansado. Recebe essa ansiedade que eu nem sei de onde vem. Me dá paz pra dar o primeiro passo.",
+    action: "Antes de abrir qualquer rede social, feche os olhos por 30 segundos e respire fundo três vezes. Só isso.",
+    palette: { colors: ["#8d9d76", "#c4ccb8", "#eef0ea", "#f6f7f4", "#3e4535"], desc: "Verde sálvia com tons suaves — calma que acolhe o começo da semana." }
+  },
+  {
+    day: 2,
+    theme: "Quando o cansaço não é só físico",
+    hook: "Tem dias que você dorme 8 horas e acorda exausto. Isso não é frescura — é a alma pedindo socorro.",
+    verse: "Venham a mim, todos os que estão cansados e sobrecarregados, e eu darei descanso a vocês.",
+    verseRef: "Mateus 11:28",
+    reflection: "A gente vive numa era que glorifica estar ocupado. Postar, produzir, performar. Mas Jesus nunca disse \"corra mais rápido\". Ele disse: vem aqui. Senta. Respira. O descanso que Ele oferece não é uma pausa técnica entre tarefas — é um lugar onde sua alma pode parar de fingir que tá tudo bem quando não tá.",
+    prayer: "Jesus, tô cansado de um jeito que dormir não resolve. Descansa a minha alma hoje. Me lembra que eu não preciso ser forte o tempo todo.",
+    action: "Coloque uma música instrumental calma agora e fique 1 minuto sem fazer absolutamente nada. Sem celular, sem pensar na lista.",
+    palette: { colors: ["#a7c4d6", "#cddde8", "#e8eff4", "#f4f7f9", "#2c4352"], desc: "Azul suave como um céu limpo depois da chuva — descanso visual." }
+  },
+  {
+    day: 3,
+    theme: "A comparação que rouba sua paz",
+    hook: "Você abriu o Instagram e, em 3 minutos, já se sentiu pra baixo. Acontece com todo mundo.",
+    verse: "Pois somos obra de Deus, criados em Cristo Jesus para boas obras, as quais Deus antes preparou para que andássemos nelas.",
+    verseRef: "Efésios 2:10",
+    reflection: "A tela do celular é um espelho distorcido. Mostra a melhor versão dos outros e a pior versão de você. Mas Deus não te compara com ninguém. Ele te fez com propósito — não uma cópia, não uma versão genérica. Você é um original. E originais não precisam de likes pra ter valor.",
+    prayer: "Deus, me livra dessa necessidade de me medir pelos outros. Me mostra o meu valor nos seus olhos, não nos olhos do algoritmo.",
+    action: "Silencie as notificações de uma rede social por 24 horas. Só uma. Veja como se sente.",
+    palette: { colors: ["#d9ccb8", "#e8e0d4", "#f3efe8", "#faf8f5", "#574a3c"], desc: "Tons de areia e argila — terra firme quando tudo parece instável." }
+  },
+  {
+    day: 4,
+    theme: "Quando você falha (de novo)",
+    hook: "Prometeu que não ia gritar. Prometeu que ia ter paciência. E lá se foi mais uma promessa quebrada.",
+    verse: "As misericórdias do Senhor são a causa de não sermos consumidos; porque as suas misericórdias não têm fim. Renovam-se cada manhã.",
+    verseRef: "Lamentações 3:22-23",
+    reflection: "Sabe o que é bonito nesse versículo? Ele diz 'cada manhã'. Não 'uma vez na vida'. Cada. Manhã. Deus não acumula suas falhas num arquivo e joga na sua cara. Ele recomeça com você todo dia. Você errou ontem? Ok. Hoje é misericórdia fresca, nova, sem ressentimento.",
+    prayer: "Pai, obrigado por não desistir de mim quando eu desisto de mim mesmo. Hoje eu aceito sua misericórdia nova sem culpa.",
+    action: "Escreva num papel (ou nas notas do celular) uma coisa que você se culpa. Depois escreva embaixo: 'Renovado hoje'. E siga em frente.",
+    palette: { colors: ["#8d9d76", "#a8b494", "#dce1d4", "#f6f7f4", "#4a533e"], desc: "Verde que renasce — como grama nova depois da chuva." }
+  },
+  {
+    day: 5,
+    theme: "A solidão no meio da multidão",
+    hook: "Você pode ter 500 contatos no WhatsApp e ainda se sentir completamente sozinho.",
+    verse: "O Senhor é o que vai adiante de ti; ele será contigo, não te deixará, nem te desamparará; não temas, nem te espantes.",
+    verseRef: "Deuteronômio 31:8",
+    reflection: "Solidão moderna é diferente. Não é falta de gente — é falta de conexão real. Você ri nos grupos, manda memes, mas ninguém sabe como você realmente tá. Deus sabe. Ele não precisa que você poste status pra Ele perceber. Ele vai adiante de você, e isso significa que antes de você chegar em qualquer lugar, Ele já tá lá.",
+    prayer: "Senhor, me vê quando ninguém vê. Fica comigo nessa solidão que eu nem sei explicar. Me conecta de verdade com quem precisa de mim e com quem eu preciso.",
+    action: "Mande uma mensagem honesta pra alguém: 'Ei, tava pensando em você. Como você tá de verdade?' Não um meme — uma pergunta real.",
+    palette: { colors: ["#7aa7c0", "#a7c4d6", "#cddde8", "#f4f7f9", "#334f61"], desc: "Azul profundo que abraça — como olhar o mar e sentir que tem espaço pra sentir." }
+  },
+  {
+    day: 6,
+    theme: "O peso de tentar ser perfeito",
+    hook: "Você se cobra tanto que até descansar virou motivo de culpa.",
+    verse: "A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza.",
+    verseRef: "2 Coríntios 12:9",
+    reflection: "O perfeccionismo é um ladrão elegante. Ele veste máscara de 'dedicação' e 'compromisso', mas por dentro é medo puro. Medo de não ser suficiente. Mas Deus olha pra você no seu dia mais bagunçado e diz: minha graça te basta. Não 'minha graça vai te bastar quando você melhorar'. Te basta agora, assim.",
+    prayer: "Deus, me liberta da prisão de tentar ser perfeito. Tua graça é suficiente — me ajuda a viver isso de verdade, não só como frase bonita.",
+    action: "Deixe uma tarefa não-urgente pra amanhã. De propósito. E perceba que o mundo não acaba.",
+    palette: { colors: ["#c4b093", "#d9ccb8", "#e8e0d4", "#faf8f5", "#685846"], desc: "Argila quente — imperfeita, moldável, bonita assim mesmo." }
+  },
+  {
+    day: 7,
+    theme: "Descansando de verdade",
+    hook: "Quando foi a última vez que você descansou sem sentir que deveria estar fazendo outra coisa?",
+    verse: "Aquietai-vos e sabei que eu sou Deus.",
+    verseRef: "Salmo 46:10",
+    reflection: "Aquietar não é só parar o corpo. É parar a mente que não desliga, a lista que não acaba, o 'e se' que não para. Deus não disse 'trabalhe e saiba que eu sou Deus'. Ele disse aquiete-se. O descanso não é um prêmio por produtividade — é um presente que já é seu.",
+    prayer: "Pai, me ensina a parar sem culpa. Que eu saiba que descansar é obediência, não preguiça.",
+    action: "Tire 5 minutos hoje pra ficar sentado em silêncio. Sem tela, sem música. Só você e o silêncio. Se vier pensamento, deixa passar.",
+    palette: { colors: ["#eef0ea", "#dce1d4", "#c4ccb8", "#f6f7f4", "#5b674b"], desc: "Verde musgo suave — a calma de uma floresta onde ninguém te cobra nada." }
+  },
+  {
+    day: 8,
+    theme: "Quando o medo trava suas decisões",
+    hook: "Quantas coisas boas você deixou de fazer porque o medo gritou mais alto que a fé?",
+    verse: "Pois Deus não nos deu espírito de covardia, mas de poder, de amor e de equilíbrio.",
+    verseRef: "2 Timóteo 1:7",
+    reflection: "O medo é barulhento. Ele fala como se fosse verdade absoluta: 'vai dar errado', 'você não consegue', 'quem você pensa que é?'. Mas Deus te deu outra coisa: poder, amor e equilíbrio. Não é ausência de medo — é coragem com medo mesmo. Deus não remove o medo; Ele caminha com você através dele.",
+    prayer: "Senhor, o medo tá aqui, mas eu escolho ouvir tua voz. Me dá coragem pra dar o próximo passo, mesmo tremendo.",
+    action: "Pense naquela decisão que você tá adiando. Dê um micro-passo hoje: uma pesquisa, uma ligação, uma conversa. Só um.",
+    palette: { colors: ["#5a8da9", "#7aa7c0", "#a7c4d6", "#e8eff4", "#3a5e74"], desc: "Azul firme como âncora — estabilidade no meio da incerteza." }
+  },
+  {
+    day: 9,
+    theme: "A gratidão que muda o foco",
+    hook: "Seu cérebro é viciado em problemas. A gratidão é o antídoto que ele não esperava.",
+    verse: "Deem graças em todas as circunstâncias, pois esta é a vontade de Deus para vocês em Cristo Jesus.",
+    verseRef: "1 Tessalonicenses 5:18",
+    reflection: "Não é 'deem graças POR todas as circunstâncias'. É EM. No meio do caos, da conta atrasada, da briga. Gratidão não nega a dor — ela recusa dar a última palavra à dor. Quando você agradece, seu cérebro literalmente muda o circuito. A neurociência confirma o que Deus já sabia: agradecer cura.",
+    prayer: "Deus, hoje eu agradeço mesmo sem entender tudo. Obrigado pelo ar, pelo teto, por estar vivo. Me ajuda a ver o que eu tenho, não só o que me falta.",
+    action: "Abra as notas do celular e escreva 3 coisas boas que aconteceram hoje. Podem ser pequenas. Café quente conta.",
+    palette: { colors: ["#b09a78", "#c4b093", "#e8e0d4", "#faf8f5", "#7d6a52"], desc: "Dourado terroso — o brilho sutil das coisas simples que a gente esquece de notar." }
+  },
+  {
+    day: 10,
+    theme: "Perdoando quem não pediu desculpa",
+    hook: "Guardar mágoa é como tomar veneno e esperar que o outro passe mal.",
+    verse: "Suportem-se uns aos outros e perdoem as queixas que tiverem uns contra os outros. Perdoem como o Senhor perdoou vocês.",
+    verseRef: "Colossenses 3:13",
+    reflection: "Perdoar não é fingir que não doeu. Não é mandar mensagem dizendo que tá tudo bem quando não tá. Perdoar é soltar a corda que tá te queimando as mãos. É dizer: 'isso me machucou, mas eu recuso carregar esse peso pro resto da vida'. Deus perdoou você sem você merecer. Isso não justifica quem te feriu — liberta você.",
+    prayer: "Pai, eu não consigo perdoar sozinho. Faz em mim o que eu não consigo fazer. Tira essa amargura que tá me envenenando.",
+    action: "Pense em alguém que te magoou. Não precisa mandar mensagem. Só diga em voz baixa: 'Eu te libero. Eu me libero.'",
+    palette: { colors: ["#8d9d76", "#dce1d4", "#f3efe8", "#faf8f5", "#3e4535"], desc: "Verde com areia — o encontro entre renovação e terra firme." }
+  },
+  {
+    day: 11,
+    theme: "O barulho que sufoca sua alma",
+    hook: "Notificação. Podcast. Série. Notícia. Quando foi a última vez que ficou em silêncio sem pânico?",
+    verse: "Em quietude e confiança está a força de vocês.",
+    verseRef: "Isaías 30:15",
+    reflection: "A gente tem medo do silêncio porque no silêncio a gente se ouve. E às vezes o que a gente ouve é desconfortável. Mas Deus fala baixo. Ele não compete com o barulho — Ele espera você abaixar o volume. Sua força não tá na agitação. Tá na quietude que confia.",
+    prayer: "Senhor, diminui o barulho dentro de mim. Que eu encontre tua voz no silêncio que eu tanto evito.",
+    action: "No caminho pra casa (ou no próximo deslocamento), vá sem música ou podcast. Só o silêncio. Veja o que acontece.",
+    palette: { colors: ["#cddde8", "#e8eff4", "#f4f7f9", "#ffffff", "#47738e"], desc: "Azul nebuloso — como uma manhã silenciosa antes do mundo acordar." }
+  },
+  {
+    day: 12,
+    theme: "Você não precisa ter todas as respostas",
+    hook: "E se 'não sei' fosse uma resposta perfeitamente aceitável?",
+    verse: "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento.",
+    verseRef: "Provérbios 3:5",
+    reflection: "A gente foi treinado pra ter resposta pra tudo. Pra ter plano, backup do plano e backup do backup. Mas Deus não pede que você entenda — pede que confie. Confiar sem entender é desconfortável? Demais. Mas é exatamente aí que a fé começa: onde o controle acaba.",
+    prayer: "Deus, eu não entendo muita coisa. E tudo bem. Hoje eu escolho confiar em quem tu és, não no que eu consigo ver.",
+    action: "Identifique uma situação que te angustia por não ter resposta. Escreva: 'Isso eu não controlo. E tá ok.'",
+    palette: { colors: ["#d9ccb8", "#c4b093", "#e8e0d4", "#f6f7f4", "#574a3c"], desc: "Tons de terra — pé no chão quando a mente quer voar." }
+  },
+  {
+    day: 13,
+    theme: "A força de pedir ajuda",
+    hook: "Pedir ajuda não é fraqueza. Fraqueza é desmoronar em silêncio achando que é virtude.",
+    verse: "Levem os fardos pesados uns dos outros e, assim, cumpram a lei de Cristo.",
+    verseRef: "Gálatas 6:2",
+    reflection: "Existe uma mentira que a gente engoliu: que ser forte é aguentar sozinho. Mas o próprio Deus criou a comunidade. Ele fez a igreja, a família, a amizade. Não pra enfeite — pra suporte. Quando você pede ajuda, não tá incomodando ninguém. Tá dando à outra pessoa a chance de viver o propósito dela.",
+    prayer: "Pai, tira de mim o orgulho de sofrer calado. Me dá coragem de ser honesto sobre o que tô sentindo.",
+    action: "Ligue (não mande mensagem — ligue) pra alguém de confiança e fale algo real sobre como você tá.",
+    palette: { colors: ["#a8b494", "#c4ccb8", "#eef0ea", "#f6f7f4", "#5b674b"], desc: "Verde comunidade — como árvores que crescem mais fortes quando estão juntas." }
+  },
+  {
+    day: 14,
+    theme: "Meio caminho andado",
+    hook: "14 dias. Você tá aqui. Isso já é mais do que a maioria consegue manter.",
+    verse: "Estou convencido de que aquele que começou boa obra em vocês vai completá-la até o dia de Cristo Jesus.",
+    verseRef: "Filipenses 1:6",
+    reflection: "Metade do caminho. Talvez você tenha pulado uns dias. Talvez tenha lido correndo. Tá tudo bem. O ponto não é perfeição — é presença. Deus não mede seu devocional com cronômetro. Ele se alegra que você voltou. E Ele vai terminar o que começou em você, mesmo nos dias em que você não termina nada.",
+    prayer: "Obrigado, Deus, por não me cobrar perfeição. Obrigado por cada dia que eu escolhi voltar, mesmo sem vontade.",
+    action: "Olhe os dias que você completou. Respire fundo. Diga: 'Eu estou avançando, mesmo que devagar.'",
+    palette: { colors: ["#b09a78", "#d9ccb8", "#8d9d76", "#f6f7f4", "#4a533e"], desc: "Dourado com verde — celebração sutil do caminho percorrido." }
+  },
+  {
+    day: 15,
+    theme: "Quando Deus parece distante",
+    hook: "Você ora e parece que bate no teto. Deus não sumiu — talvez Ele esteja mais perto do que parece.",
+    verse: "O Senhor está perto dos que têm o coração quebrantado e salva os de espírito abatido.",
+    verseRef: "Salmo 34:18",
+    reflection: "Tem fases que Deus parece ter saído de férias. Você ora e não sente nada. Lê a Bíblia e parece papel velho. Mas sentir não é o mesmo que ser. Ele está perto dos quebrantados — exatamente quando você não sente. É no deserto que a fé mais profunda é construída. Não quando tudo brilha.",
+    prayer: "Senhor, eu não tô sentindo tua presença. Mas eu escolho crer que tu tá aqui. Não me deixa desistir no deserto.",
+    action: "Escreva num lugar visível (espelho, geladeira, tela do celular): 'Ele está perto.' Leia toda vez que passar.",
+    palette: { colors: ["#47738e", "#5a8da9", "#7aa7c0", "#e8eff4", "#2c4352"], desc: "Azul profundo — fé que vai além do que os olhos veem." }
+  },
+  {
+    day: 16,
+    theme: "A pressa que te rouba o presente",
+    hook: "Você tá tão focado no amanhã que não percebeu que hoje tem coisa boa acontecendo.",
+    verse: "Este é o dia que o Senhor fez; regozijemo-nos e alegremo-nos nele.",
+    verseRef: "Salmo 118:24",
+    reflection: "A gente vive no modo 'depois': depois que eu conseguir o emprego, depois que eu casar, depois que eu tiver grana. Mas Deus fez HOJE. Não ontem, não amanhã. Hoje tem graça. Hoje tem ar nos pulmões. Hoje tem gente que te ama. Para de correr pro futuro e olha em volta — tem presente esperando ser aberto.",
+    prayer: "Deus, abre meus olhos pro hoje. Me ajuda a parar de viver no 'quando' e começar a viver no 'agora'.",
+    action: "Na próxima refeição, coma sem o celular do lado. Sinta o gosto. Esteja ali de verdade.",
+    palette: { colors: ["#eef0ea", "#c4ccb8", "#a8b494", "#f6f7f4", "#3e4535"], desc: "Verde presente — como grama fresca sob os pés, aqui e agora." }
+  },
+  {
+    day: 17,
+    theme: "A identidade que ninguém pode tirar",
+    hook: "Você não é seu cargo. Não é seu salário. Não é o que disseram sobre você.",
+    verse: "Veja como é grande o amor que o Pai nos concedeu: que fôssemos chamados filhos de Deus. E de fato somos!",
+    verseRef: "1 João 3:1",
+    reflection: "O mundo vai te dar rótulos a vida inteira. Alguns elogios, muitas críticas. Mas nenhum rótulo humano define quem você é. Deus te chama de filho. Filha. Não funcionário, não número, não 'mais um'. Filho amado. Isso nenhuma demissão tira, nenhum término apaga, nenhum fracasso cancela.",
+    prayer: "Pai, me lembra quem eu sou nos teus olhos quando o mundo tentar me definir por outras coisas.",
+    action: "Diga em voz alta (sim, em voz alta): 'Eu sou filho/filha de Deus. E isso basta.' Repita até sentir.",
+    palette: { colors: ["#c4b093", "#b09a78", "#d9ccb8", "#faf8f5", "#7d6a52"], desc: "Dourado identidade — valioso por natureza, não por performance." }
+  },
+  {
+    day: 18,
+    theme: "Quando a preocupação rouba o sono",
+    hook: "3 da manhã. Olhos abertos. Mente a mil. O travesseiro virou campo de batalha.",
+    verse: "Em paz me deito e logo pego no sono, porque só tu, Senhor, me fazes viver em segurança.",
+    verseRef: "Salmo 4:8",
+    reflection: "A insônia da preocupação é real. Não é falta de melatonina — é excesso de responsabilidade que não é sua. Você tá tentando resolver amanhã às 3 da manhã. Mas Deus não dorme e não precisa da sua ajuda pra segurar o mundo durante a noite. Passa pra Ele. Literalmente fala: 'isso é teu problema agora, Pai'. E fecha os olhos.",
+    prayer: "Senhor, eu te passo cada pensamento que não me deixa dormir. Cuida do que eu não consigo cuidar. Me dá paz pra descansar.",
+    action: "Hoje à noite, antes de dormir, escreva num papel tudo que te preocupa. Dobre e coloque debaixo do travesseiro. Simbolicamente: 'tá com Deus'.",
+    palette: { colors: ["#a7c4d6", "#cddde8", "#e8eff4", "#f4f7f9", "#334f61"], desc: "Azul noturno suave — como um céu estrelado que acalma." }
+  },
+  {
+    day: 19,
+    theme: "A gentileza como revolução silenciosa",
+    hook: "Uma palavra gentil num dia ruim pode mudar a trajetória inteira de alguém.",
+    verse: "A resposta branda desvia o furor, mas a palavra dura suscita a ira.",
+    verseRef: "Provérbios 15:1",
+    reflection: "Num mundo que grita, ser gentil é revolucionário. Não é ser trouxa — é ser forte o suficiente pra não devolver na mesma moeda. Aquele colega chato, aquele familiar difícil, aquele motorista que te cortou. Cada resposta branda é uma semente que você nem vai ver florescer. Mas Deus vê.",
+    prayer: "Deus, coloca em mim palavras que curam, não que ferem. Me dá a força de ser gentil quando o mundo é duro.",
+    action: "Elogie alguém que normalmente passa despercebido. O porteiro, a atendente, o colega quieto. Seja específico no elogio.",
+    palette: { colors: ["#8d9d76", "#a8b494", "#c4ccb8", "#f3efe8", "#4a533e"], desc: "Verde gentil — crescimento silencioso que ninguém nota, mas todos sentem." }
+  },
+  {
+    day: 20,
+    theme: "Dinheiro, medo e confiança",
+    hook: "A conta de luz chegou. O saldo tá baixo. E a fé parece um luxo quando a grana aperta.",
+    verse: "O meu Deus suprirá todas as necessidades de vocês, de acordo com as suas gloriosas riquezas em Cristo Jesus.",
+    verseRef: "Filipenses 4:19",
+    reflection: "Falar de confiança é fácil quando a conta bancária tá no azul. Mas e quando não tá? Deus não promete conta cheia — promete que você não vai ficar sem o necessário. Já olhou pra trás? Quantas vezes você achou que não ia dar e deu? Não foi sorte. Foi provisão. Silenciosa, discreta, mas real.",
+    prayer: "Pai, tô preocupado com dinheiro. Tu sabe das minhas contas. Supre o que eu preciso e me dá sabedoria pra cuidar do que tenho.",
+    action: "Anote seus três maiores gastos do mês. Não pra se culpar — pra ter clareza. Consciência é o primeiro passo.",
+    palette: { colors: ["#d9ccb8", "#e8e0d4", "#c4b093", "#faf8f5", "#685846"], desc: "Terra firme — estabilidade que vem de raízes profundas, não de saldo alto." }
+  },
+  {
+    day: 21,
+    theme: "O poder de um recomeço",
+    hook: "Você não precisa esperar janeiro pra recomeçar. Hoje serve.",
+    verse: "Portanto, se alguém está em Cristo, é nova criação. As coisas antigas já passaram; eis que surgiram coisas novas!",
+    verseRef: "2 Coríntios 5:17",
+    reflection: "A gente tem mania de achar que recomeçar precisa de data especial, de condição perfeita, de 'agora sim estou pronto'. Mas Deus recomeça com você em qualquer terça-feira aleatória. Não precisa de cerimônia. Em Cristo, você é novo — não 'reformado', não 'consertado'. Novo. Isso é radical demais pra gente entender, mas é real.",
+    prayer: "Deus, eu quero recomeçar. Sem drama, sem promessa grandiosa. Só um passo novo, hoje, com tua ajuda.",
+    action: "Escolha um hábito que você quer começar (ou retomar). Faça a versão mais ridiculamente pequena dele hoje. 1 minuto. 1 página. 1 passo.",
+    palette: { colors: ["#a8b494", "#8d9d76", "#dce1d4", "#f6f7f4", "#3e4535"], desc: "Verde broto novo — vida nascendo do que parecia acabado." }
+  },
+  {
+    day: 22,
+    theme: "Quando a espera parece eterna",
+    hook: "Deus não usa relógio. E isso é enlouquecedor quando você tá no meio da espera.",
+    verse: "Mas os que esperam no Senhor renovam as suas forças. Voam alto como águias; correm e não ficam exaustos, andam e não se cansam.",
+    verseRef: "Isaías 40:31",
+    reflection: "Esperar é horrível. A gente quer o emprego agora, a cura agora, a resposta agora. Mas Deus trabalha no 'enquanto isso'. Enquanto você espera, Ele molda, fortalece, prepara. A espera não é pausa — é treinamento. E quem espera em Deus não fica parado; voa. Não porque entende, mas porque confia em quem segura o relógio.",
+    prayer: "Senhor, me dá paciência que não é passividade. Me fortalece na espera. Me mostra o que tu tá fazendo enquanto eu espero.",
+    action: "Pense no que você tá esperando. Agora pense: o que eu posso fazer ENQUANTO espero? Faça essa coisa hoje.",
+    palette: { colors: ["#5a8da9", "#a7c4d6", "#cddde8", "#f4f7f9", "#3a5e74"], desc: "Azul horizonte — a promessa que fica mais bonita conforme você espera." }
+  },
+  {
+    day: 23,
+    theme: "Cuidando de quem cuida",
+    hook: "Você cuida de todo mundo. Quem cuida de você?",
+    verse: "Ele me faz repousar em pastos verdejantes. Leva-me para junto das águas de descanso.",
+    verseRef: "Salmo 23:2",
+    reflection: "Se você é aquela pessoa que todo mundo procura — o ombro, o conselho, o suporte — presta atenção: Deus quer cuidar de VOCÊ. O bom pastor não pergunta 'você já ajudou bastante gente hoje?' antes de te dar descanso. Ele te leva pro pasto. Te guia pras águas calmas. Não como recompensa — como amor.",
+    prayer: "Pai, eu tô acostumado a dar e esqueço de receber. Hoje eu aceito teu cuidado sem culpa. Me leva pro descanso.",
+    action: "Faça uma coisa hoje que é só pra você. Um banho mais longo, um café especial, 10 minutos de leitura. Sem culpa.",
+    palette: { colors: ["#c4ccb8", "#dce1d4", "#eef0ea", "#f6f7f4", "#5b674b"], desc: "Verde pastoril — descanso que restaura quem vive dando." }
+  },
+  {
+    day: 24,
+    theme: "A coragem de ser vulnerável",
+    hook: "Armadura protege, mas também sufoca. Às vezes o mais forte que você pode fazer é tirá-la.",
+    verse: "Quando tenho medo, confio em ti.",
+    verseRef: "Salmo 56:3",
+    reflection: "A gente monta couraça desde cedo. Aprende a responder 'tô bem' no automático. Mas Davi — o cara que matou gigante — escreveu 'quando tenho medo'. Ele não negou o medo. Ele o nomeou. E depois confiou. Essa é a ordem: sentir, nomear, confiar. Não: negar, sufocar, explodir.",
+    prayer: "Deus, eu tenho medo. De [coloque aqui o que vier]. Mas eu escolho confiar em ti com esse medo real.",
+    action: "Complete a frase e fale pra alguém (ou escreva): 'Uma coisa que eu não costumo admitir é...'",
+    palette: { colors: ["#b09a78", "#c4b093", "#e8e0d4", "#f3efe8", "#574a3c"], desc: "Argila exposta — beleza na vulnerabilidade da forma natural." }
+  },
+  {
+    day: 25,
+    theme: "Pequenas alegrias que passam despercebidas",
+    hook: "Você tá tão focado no que falta que esqueceu de notar o café quente na sua mão.",
+    verse: "Tu me farás conhecer a vereda da vida; na tua presença há plenitude de alegria, na tua destra, delícias perpetuamente.",
+    verseRef: "Salmo 16:11",
+    reflection: "Alegria não é aquela explosão que a gente vê em filme. Na maioria das vezes, é silenciosa. É o sol na cara de manhã. Uma risada inesperada. O cheiro de comida caseira. Deus esconde alegria nos detalhes porque sabe que quem presta atenção nos detalhes presta atenção Nele.",
+    prayer: "Deus, abre meus olhos pras alegrias miúdas que tu espalha pelo meu dia. Me ensina a notar antes que passem.",
+    action: "Tire uma foto de algo bonito que você normalmente ignora. A luz pela janela, uma planta, o céu. Guarde como lembrete.",
+    palette: { colors: ["#c4b093", "#d9ccb8", "#eef0ea", "#faf8f5", "#7d6a52"], desc: "Dourado com verde — luz do sol filtrando pelas folhas." }
+  },
+  {
+    day: 26,
+    theme: "Quando as pessoas decepcionam",
+    hook: "Aquela pessoa que você confiava te deixou na mão. E agora dói confiar em qualquer um.",
+    verse: "É melhor buscar refúgio no Senhor do que confiar nos homens.",
+    verseRef: "Salmo 118:8",
+    reflection: "Pessoas vão falhar com você. Não porque são ruins — porque são humanas. Assim como você também já decepcionou alguém. Isso não significa que você deve fechar o coração. Significa que Deus é o único refúgio que não muda de ideia. Coloque sua âncora Nele, e as decepções humanas vão doer menos.",
+    prayer: "Senhor, me cura da desilusão que essas experiências trouxeram. Me ajuda a confiar de novo — mas primeiro em ti.",
+    action: "Pense em alguém que te decepcionou. Em vez de ruminar, ore 10 segundos por essa pessoa. Só 10.",
+    palette: { colors: ["#47738e", "#5a8da9", "#a7c4d6", "#f4f7f9", "#2c4352"], desc: "Azul profundo — refúgio que não muda com a maré." }
+  },
+  {
+    day: 27,
+    theme: "A beleza do 'não' sagrado",
+    hook: "Dizer 'sim' pra tudo é dizer 'não' pra sua saúde mental.",
+    verse: "Seja o sim de vocês, sim, e o não, não.",
+    verseRef: "Mateus 5:37",
+    reflection: "Jesus foi direto: sim é sim, não é não. Sem rodeios, sem culpa. Mas a gente aceita tudo — o compromisso, o favor, o projeto extra — porque tem medo de parecer egoísta. Dizer não é proteger o sim que realmente importa. Seus limites não são muros contra as pessoas. São cercas que protegem um jardim.",
+    prayer: "Deus, me liberta da necessidade de agradar todo mundo. Me dá paz pra dizer 'não' quando preciso, sem culpa.",
+    action: "Identifique um compromisso recente que você aceitou por obrigação. Se possível, renegocie ou cancele com gentileza. Se não, anote pro futuro.",
+    palette: { colors: ["#8d9d76", "#c4ccb8", "#f3efe8", "#faf8f5", "#4a533e"], desc: "Verde limite saudável — cerca que protege o jardim interior." }
+  },
+  {
+    day: 28,
+    theme: "Sua história não acabou",
+    hook: "Talvez você esteja no capítulo mais difícil. Mas capítulo não é livro inteiro.",
+    verse: "E lhes restaurarei os anos que foram consumidos pelo gafanhoto cortador.",
+    verseRef: "Joel 2:25",
+    reflection: "Deus é o único autor que restaura capítulos que pareciam perdidos. Aqueles anos de confusão, de erro, de desperdício? Ele sabe usá-los. Não desperdiça nada. Sua história tá sendo escrita em tempo real, e o cara que segura a caneta é bom demais pra deixar o final ser ruim.",
+    prayer: "Pai, restaura o que eu achei que tinha perdido pra sempre. Escreve algo bonito com os pedaços que sobraram.",
+    action: "Escreva uma frase sobre algo bom que nasceu de uma fase ruim da sua vida. Leia em voz alta como declaração.",
+    palette: { colors: ["#d9ccb8", "#b09a78", "#c4b093", "#faf8f5", "#685846"], desc: "Terra com ouro — riqueza que vem da profundidade, não da superfície." }
+  },
+  {
+    day: 29,
+    theme: "A força de estar presente",
+    hook: "Seu corpo tá aqui, mas sua mente tá em 15 lugares ao mesmo tempo.",
+    verse: "Marta, Marta, você está preocupada e inquieta com muitas coisas, mas apenas uma é necessária.",
+    verseRef: "Lucas 10:41-42",
+    reflection: "Maria sentou aos pés de Jesus enquanto Marta corria na cozinha. E Jesus não disse 'a comida não importa'. Ele disse: uma coisa é necessária. Presença. Estar ali de corpo E alma. A gente vive no modo Marta — fazendo mil coisas, nenhuma com atenção total. Hoje, seja Maria por alguns minutos.",
+    prayer: "Jesus, me ajuda a estar onde eu tô. Inteiro. Sem dividir a atenção entre dez telas e zero presença real.",
+    action: "Na próxima conversa com alguém, guarde o celular. Olhe nos olhos. Escute de verdade. 5 minutos de presença real.",
+    palette: { colors: ["#a7c4d6", "#cddde8", "#eef0ea", "#f6f7f4", "#3a5e74"], desc: "Azul com verde — harmonia entre pensar e estar." }
+  },
+  {
+    day: 30,
+    theme: "Quase lá — a reta final",
+    hook: "30 dias. Você não desistiu. E isso diz mais sobre você do que qualquer resultado.",
+    verse: "Não nos cansemos de fazer o bem, pois no tempo próprio colheremos, se não desanimarmos.",
+    verseRef: "Gálatas 6:9",
+    reflection: "Persistência não é glamorosa. Ninguém posta story de 'fiz o devocional de novo hoje'. Mas Deus vê o que ninguém vê. Cada dia que você abriu esse app, cada reflexão que leu, cada oração que sussurrou — tudo isso tá construindo algo dentro de você que vai aparecer na hora certa. Não desanima. A colheita vem.",
+    prayer: "Deus, obrigado por cada dia que eu não desisti. Fortalece minha persistência pra continuar depois desses 31 dias também.",
+    action: "Releia o devocional do dia 1. Veja o quanto a leitura parece diferente agora. Você mudou e talvez nem percebeu.",
+    palette: { colors: ["#8d9d76", "#a8b494", "#dce1d4", "#f3efe8", "#3e4535"], desc: "Verde profundo — raízes que ninguém vê, mas sustentam tudo." }
+  },
+  {
+    day: 31,
+    theme: "A âncora que fica",
+    hook: "31 dias acabam. Mas a Âncora que te segurou esse tempo todo? Ela não vai embora.",
+    verse: "Temos esta esperança como âncora da alma, firme e segura.",
+    verseRef: "Hebreus 6:19",
+    reflection: "O nome desse devocional não foi por acaso. Âncora é isso: algo que te segura quando a maré quer te levar. Nos últimos 31 dias, a proposta foi simples — não te sobrecarregar, mas te lembrar todo dia de uma verdade: Deus tá aqui, te ama e não vai embora. Leva isso com você. Não como obrigação religiosa, mas como algo tão natural quanto respirar. Quando o caos vier (e vai vir), lembra: sua âncora tá firme.",
+    prayer: "Pai, obrigado por esses 31 dias. Que essa âncora — tua presença, tua palavra, teu amor — permaneça em mim muito além dessa última página.",
+    action: "Compartilhe esse devocional com uma pessoa que precisa ouvir isso. Não como propaganda — como cuidado. E continue. Um versículo por dia. Só um. Isso basta.",
+    palette: { colors: ["#5a8da9", "#8d9d76", "#b09a78", "#f6f7f4", "#2c4352"], desc: "As três cores juntas — azul, verde e dourado. Firmeza, renovação e valor. A paleta completa da sua caminhada." }
+  }
+];
+
+// =====================================================
+// LOCALSTORAGE MANAGEMENT - ISOLATED BY USER
+// =====================================================
+function getStorageKey() {
+  const params = new URLSearchParams(window.location.search);
+  const userId = params.get('id') || 'default_user';
+  return `devocional_ancora_${userId}`;
+}
+
+function saveProgress() {
+  try {
+    const key = getStorageKey();
+    const data = Object.fromEntries(
+      Object.entries(userProgress).map(([day, record]) => [
+        day,
+        {
+          day_number: record.day_number,
+          completed: record.completed,
+          action_done: record.action_done,
+          completed_at: record.completed_at || ""
+        }
+      ])
+    );
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch (e) {
+    console.error('Erro ao salvar progresso:', e);
+  }
+}
+
+function loadProgress() {
+  try {
+    const key = getStorageKey();
+    const stored = localStorage.getItem(key);
+    
+    if (!stored) {
+      userProgress = {};
+      allRecords = [];
+      return;
+    }
+
+    const parsed = JSON.parse(stored);
+    userProgress = {};
+    allRecords = [];
+
+    Object.entries(parsed).forEach(([day, record]) => {
+      userProgress[parseInt(day)] = {
+        day_number: record.day_number,
+        completed: record.completed === true,
+        action_done: record.action_done === true,
+        completed_at: record.completed_at || ""
+      };
+      allRecords.push(userProgress[parseInt(day)]);
+    });
+  } catch (e) {
+    console.error('Erro ao carregar progresso:', e);
+    userProgress = {};
+    allRecords = [];
+  }
+}
+
+// =====================================================
+// STATE
+// =====================================================
+let currentDay = 1;
+let userProgress = {};
+let allRecords = [];
+
+const defaultConfig = {
+  app_title: "Devocional Âncora",
+  subtitle_text: "31 dias de devoção leve",
+  welcome_title: "ÂNCORA",
+  welcome_subtitle: "Reflexões Diárias para Tempos Líquidos",
+  welcome_cta: "Começar Jornada",
+  background_color: "#f6f7f4",
+  surface_color: "#ffffff",
+  text_color: "#3e4535",
+  primary_action_color: "#8d9d76",
+  secondary_action_color: "#5a8da9",
+  font_family: "Nunito",
+  font_size: 16
+};
+
+// =====================================================
+// APPLY CONFIG (Removed Canva SDK bindings)
+// =====================================================
+function applyConfig(config) {
+    const title = config.app_title || defaultConfig.app_title;
+    const subtitle = config.subtitle_text || defaultConfig.subtitle_text;
+    const welcomeTitle = config.welcome_title || defaultConfig.welcome_title;
+    const welcomeSubtitle = config.welcome_subtitle || defaultConfig.welcome_subtitle;
+    const welcomeCta = config.welcome_cta || defaultConfig.welcome_cta;
+    const bg = config.background_color || defaultConfig.background_color;
+    const surface = config.surface_color || defaultConfig.surface_color;
+    const text = config.text_color || defaultConfig.text_color;
+    const primary = config.primary_action_color || defaultConfig.primary_action_color;
+    const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+    const font = config.font_family || defaultConfig.font_family;
+    const baseSize = config.font_size || defaultConfig.font_size;
+
+    const welcomeTitleEl = document.getElementById('welcome-title');
+    const welcomeSubEl = document.getElementById('welcome-subtitle');
+    const btnStartJourney = document.getElementById('btn-start-journey');
+    if (welcomeTitleEl) { welcomeTitleEl.textContent = welcomeTitle; }
+    if (welcomeSubEl) { welcomeSubEl.textContent = welcomeSubtitle; }
+    if (btnStartJourney) { btnStartJourney.textContent = welcomeCta; }
+
+    const homeTitle = document.getElementById('devocional-title');
+    const homeSub = document.getElementById('devocional-subtitle');
+    if (homeTitle) { homeTitle.textContent = title; homeTitle.style.color = text; }
+    if (homeSub) { homeSub.textContent = subtitle; }
+
+    const app = document.getElementById('app');
+    if (app) app.style.background = `linear-gradient(160deg, ${bg} 0%, ${surface} 50%, ${bg} 100%)`;
+
+    const btnDone = document.getElementById('btn-mark-done');
+    if (btnDone) btnDone.style.background = `linear-gradient(135deg, ${primary}, ${text})`;
+
+    const btnAction = document.getElementById('btn-action-done');
+    if (btnAction) { btnAction.style.borderColor = secondary; btnAction.style.color = secondary; }
+
+    document.body.style.fontFamily = `${font}, Nunito, sans-serif`;
+
+    const hookEl = document.getElementById('card-hook');
+    const verseEl = document.getElementById('card-verse');
+    const reflEl = document.getElementById('card-reflection');
+    const prayerEl = document.getElementById('card-prayer');
+    const actionEl = document.getElementById('card-action');
+    if (hookEl) hookEl.style.fontSize = `${baseSize * 1.1}px`;
+    if (verseEl) verseEl.style.fontSize = `${baseSize * 0.84}px`;
+    if (reflEl) reflEl.style.fontSize = `${baseSize * 0.72}px`;
+    if (prayerEl) prayerEl.style.fontSize = `${baseSize * 0.72}px`;
+    if (actionEl) actionEl.style.fontSize = `${baseSize * 0.72}px`;
+
+    const ring = document.getElementById('progress-ring');
+    if (ring) ring.setAttribute('stroke', primary);
+
+    const badge = document.getElementById('card-day-badge');
+    if (badge) { badge.style.color = secondary; badge.style.backgroundColor = secondary + '20'; }
+}
+
+// =====================================================
+// NAVIGATION - START JOURNEY (GOES DIRECTLY TO DEVOTIONAL)
+// =====================================================
+document.getElementById('btn-start-journey').addEventListener('click', () => {
+  document.getElementById('screen-welcome').style.display = 'none';
+  document.getElementById('screen-devotional-home').style.display = 'flex';
+  renderDaysGridDevotional();
+  updateProgressUI();
+  document.getElementById('app').scrollTop = 0;
+});
+
+// =====================================================
+// HOME BUTTON - BACK TO WELCOME
+// =====================================================
+document.getElementById('btn-home').addEventListener('click', () => {
+  document.getElementById('screen-welcome').style.display = 'flex';
+  document.getElementById('screen-devotional-home').style.display = 'none';
+  document.getElementById('screen-card').style.display = 'none';
+  document.getElementById('app').scrollTop = 0;
+});
+
+// =====================================================
+function showToast(msg, type = 'success') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  const bgColor = type === 'success' ? 'bg-sage-700 text-white' : type === 'error' ? 'bg-red-500 text-white' : type === 'warning' ? 'bg-ocean-600 text-white' : 'bg-sand-600 text-white';
+  toast.className = `toast-enter px-5 py-3 rounded-xl shadow-lg text-sm font-bold pointer-events-auto ${bgColor}`;
+  toast.textContent = msg;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.className = toast.className.replace('toast-enter', 'toast-exit');
+    setTimeout(() => toast.remove(), 300);
+  }, 2500);
+}
+
+// =====================================================
+// PROGRESS UI
+// =====================================================
+function updateProgressUI() {
+  const completed = Object.values(userProgress).filter(r => r.completed).length;
+  const pct = Math.round((completed / 31) * 100);
+  const progressText = document.getElementById('progress-text');
+  const progressPct = document.getElementById('progress-percent');
+  const progressLabel = document.getElementById('progress-label');
+  const ring = document.getElementById('progress-ring');
+
+  if (progressText) progressText.innerHTML = `${completed}<span class="text-lg font-bold text-sage-500">/31</span>`;
+  if (progressPct) progressPct.textContent = `${pct}%`;
+  if (ring) ring.style.strokeDashoffset = 188.5 - (188.5 * pct / 100);
+  if (progressLabel) {
+    if (completed === 0) progressLabel.textContent = "Comece sua caminhada hoje ✨";
+    else if (completed < 7) progressLabel.textContent = "Bom começo! Continue assim 💪";
+    else if (completed < 14) progressLabel.textContent = "Firme no caminho! 🌿";
+    else if (completed < 21) progressLabel.textContent = "Mais da metade! Incrível 🌟";
+    else if (completed < 31) progressLabel.textContent = "Quase lá! A reta final ⚓";
+    else progressLabel.textContent = "Completo! Que caminhada linda 🎉";
+  }
+}
+
+// =====================================================
+// DAYS GRID
+// =====================================================
+function renderDaysGrid() {
+  const grid = document.getElementById('days-grid');
+  if (!grid) return;
+
+  for (let i = 1; i <= 31; i++) {
+    const existingEl = grid.querySelector(`[data-day="${i}"]`);
+    const record = userProgress[i];
+    const isCompleted = record && record.completed;
+    const hasAction = record && record.action_done;
+
+    if (existingEl) {
+      updateDayElement(existingEl, i, isCompleted, hasAction);
+    } else {
+      const el = createDayElement(i, isCompleted, hasAction);
+      grid.appendChild(el);
+    }
+  }
+}
+
+function renderDaysGridDevotional() {
+  const grid = document.getElementById('days-grid-devotional');
+  if (!grid) return;
+
+  for (let i = 1; i <= 31; i++) {
+    const existingEl = grid.querySelector(`[data-day="${i}"]`);
+    const record = userProgress[i];
+    const isCompleted = record && record.completed;
+    const hasAction = record && record.action_done;
+
+    if (existingEl) {
+      updateDayElement(existingEl, i, isCompleted, hasAction);
+    } else {
+      const el = createDayElement(i, isCompleted, hasAction);
+      grid.appendChild(el);
+    }
+  }
+}
+
+function getDayStatus(day) {
+  const record = userProgress[day];
+  const isCompleted = record && record.completed;
+  
+  // Dia 1 é sempre acessível
+  if (day === 1) {
+    return { isCompleted, isUnlocked: true, blockedByDay: null };
+  }
+  
+  // Outros dias: precisa ter completado o dia anterior
+  const prevDayRecord = userProgress[day - 1];
+  const prevDayCompleted = prevDayRecord && prevDayRecord.completed;
+  const isUnlocked = prevDayCompleted;
+  
+  return { isCompleted, isUnlocked, blockedByDay: isUnlocked ? null : day - 1 };
+}
+
+function canAccessDay(day) {
+  const { isUnlocked } = getDayStatus(day);
+  return isUnlocked;
+}
+
+function createDayElement(day, isCompleted, hasAction) {
+  const btn = document.createElement('button');
+  btn.dataset.day = day;
+  
+  btn.addEventListener('click', () => {
+    if (!canAccessDay(day)) {
+      const { blockedByDay } = getDayStatus(day);
+      showToast(`Complete o Dia ${blockedByDay} primeiro! 📖`, 'warning');
+      return;
+    }
+    openDay(day);
+  });
+  
+  updateDayElement(btn, day, isCompleted, hasAction);
+  return btn;
+}
+
+function updateDayElement(el, day, isCompleted, hasAction) {
+  const { isUnlocked } = getDayStatus(day);
+  
+  if (isCompleted) {
+    el.className = `relative aspect-square rounded-xl flex flex-col items-center justify-center transition-all text-sm font-bold bg-sage-600 text-white shadow-md scale-[1.02] cursor-pointer hover:shadow-lg`;
+    el.innerHTML = `<svg class="check-pop" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><span class="text-[10px] mt-0.5">${day}</span>${hasAction ? '<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-yellow-300"></span>' : ''}`;
+  } else if (!isUnlocked) {
+    el.className = `relative aspect-square rounded-xl flex flex-col items-center justify-center transition-all text-sm font-bold bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed opacity-60`;
+    el.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="text-[10px] mt-1">${day}</span>`;
+  } else {
+    el.className = `relative aspect-square rounded-xl flex flex-col items-center justify-center transition-all text-sm font-bold bg-white/70 text-sage-800 border border-sage-100 hover:border-sage-300 hover:shadow-sm cursor-pointer`;
+    el.innerHTML = `${day}`;
+  }
+}
+
+// =====================================================
+// OPEN DEVOTIONAL
+// =====================================================
+function openDay(day) {
+  // Verificar se o dia está desbloqueado
+  if (!canAccessDay(day)) {
+    const { blockedByDay } = getDayStatus(day);
+    showToast(`Complete o Dia ${blockedByDay} antes de avançar! 📖`, 'warning');
+    return;
+  }
+
+  currentDay = day;
+  const dev = DEVOTIONALS[day - 1];
+  if (!dev) return;
+
+  document.getElementById('screen-devotional-home').style.display = 'none';
+  document.getElementById('screen-card').style.display = 'flex';
+
+  // Reset flip
+  document.getElementById('card-inner').classList.remove('flipped');
+
+  // Populate
+  document.getElementById('card-day-badge').textContent = `Dia ${day}`;
+  document.getElementById('card-theme').textContent = dev.theme;
+  document.getElementById('card-hook').textContent = dev.hook;
+  document.getElementById('card-verse').textContent = `"${dev.verse}"`;
+  document.getElementById('card-verse-ref').textContent = `— ${dev.verseRef}`;
+  document.getElementById('card-reflection').textContent = dev.reflection;
+  document.getElementById('card-prayer').textContent = dev.prayer;
+  document.getElementById('card-action').textContent = dev.action;
+
+  // Nav buttons
+  document.getElementById('btn-prev').disabled = day === 1;
+  document.getElementById('btn-next').disabled = day === 31;
+
+  // Dots
+  renderDots();
+  updateCardButtons();
+
+  // Scroll top
+  document.getElementById('app').scrollTop = 0;
+}
+
+function renderDots() {
+  const dotsEl = document.getElementById('card-dots');
+  dotsEl.innerHTML = '';
+  const start = Math.max(1, currentDay - 2);
+  const end = Math.min(31, start + 4);
+  for (let i = start; i <= end; i++) {
+    const dot = document.createElement('div');
+    dot.className = `w-2 h-2 rounded-full transition-all ${i === currentDay ? 'bg-sage-600 w-4' : 'bg-sage-200'}`;
+    dotsEl.appendChild(dot);
+  }
+}
+
+function updateCardButtons() {
+  const record = userProgress[currentDay];
+  const btnDone = document.getElementById('btn-mark-done');
+  const btnAction = document.getElementById('btn-action-done');
+
+  if (record && record.completed) {
+    btnDone.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Concluído ✓</span>';
+    btnDone.style.opacity = '0.7';
+  } else {
+    btnDone.innerHTML = '<i data-lucide="check-circle" style="width:18px;height:18px;"></i><span>Concluir dia</span>';
+    btnDone.style.opacity = '1';
+    lucide.createIcons();
+  }
+
+  if (record && record.action_done) {
+    btnAction.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Feito!</span>';
+    btnAction.style.opacity = '0.7';
+  } else {
+    btnAction.innerHTML = '<i data-lucide="zap" style="width:16px;height:16px;"></i><span>Ação ✓</span>';
+    btnAction.style.opacity = '1';
+    lucide.createIcons();
+  }
+}
+
+// =====================================================
+// BACK
+// =====================================================
+document.getElementById('btn-back-card').addEventListener('click', () => {
+  document.getElementById('screen-card').style.display = 'none';
+  document.getElementById('screen-devotional-home').style.display = 'flex';
+});
+
+// =====================================================
+// FLIP CARD
+// =====================================================
+document.getElementById('card-inner').addEventListener('click', () => {
+  document.getElementById('card-inner').classList.toggle('flipped');
+});
+
+// =====================================================
+// MARK COMPLETE
+// =====================================================
+document.getElementById('btn-mark-done').addEventListener('click', async () => {
+  const existing = userProgress[currentDay];
+  if (existing && existing.completed) {
+    showToast('Dia já concluído! 🎉');
+    return;
+  }
+
+  const btn = document.getElementById('btn-mark-done');
+  btn.innerHTML = '<span class="animate-pulse">Salvando...</span>';
+  btn.disabled = true;
+
+  if (existing) {
+    existing.completed = true;
+    existing.completed_at = new Date().toISOString();
+  } else {
+    userProgress[currentDay] = {
+      day_number: currentDay,
+      completed: true,
+      action_done: false,
+      completed_at: new Date().toISOString()
+    };
+  }
+
+  saveProgress();
+  showToast('Dia concluído! Parabéns 🌿');
+  updateProgressUI();
+  renderDaysGrid();
+  renderDaysGridDevotional();
+  btn.disabled = false;
+  updateCardButtons();
+});
+
+// =====================================================
+// ACTION DONE
+// =====================================================
+document.getElementById('btn-action-done').addEventListener('click', async () => {
+  const existing = userProgress[currentDay];
+  if (existing && existing.action_done) {
+    showToast('Ação já marcada! ⚡');
+    return;
+  }
+
+  const btn = document.getElementById('btn-action-done');
+  btn.innerHTML = '<span class="animate-pulse">...</span>';
+  btn.disabled = true;
+
+  if (existing) {
+    existing.action_done = true;
+  } else {
+    userProgress[currentDay] = {
+      day_number: currentDay,
+      completed: false,
+      action_done: true,
+      completed_at: ""
+    };
+  }
+
+  saveProgress();
+  showToast('Micro-ação concluída! ⚡');
+  updateProgressUI();
+  renderDaysGrid();
+  renderDaysGridDevotional();
+  btn.disabled = false;
+  updateCardButtons();
+});
+
+// =====================================================
+// RESET ALL DAYS - WITH INLINE CONFIRMATION
+// =====================================================
+document.getElementById('btn-reset-all-days').addEventListener('click', () => {
+  // Create confirmation overlay
+  const overlay = document.createElement('div');
+  overlay.className = 'fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4';
+  overlay.innerHTML = `
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 animate-fade-in">
+      <div class="text-center mb-4">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#5a8da9" stroke-width="1.5" class="mx-auto mb-3">
+          <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+        </svg>
+      </div>
+      <h2 class="text-lg font-bold text-sage-900 text-center mb-2">Refazer Devocional?</h2>
+      <p class="text-sm text-sage-600 text-center mb-6">Todos os 31 dias serão resetados. Você começará do zero.</p>
+      <div class="flex gap-3">
+        <button id="confirm-cancel" class="flex-1 py-2.5 rounded-lg font-semibold text-sm text-sage-700 bg-sage-100 hover:bg-sage-200 transition-colors">
+          Cancelar
+        </button>
+        <button id="confirm-reset" class="flex-1 py-2.5 rounded-lg font-semibold text-sm text-white transition-colors" style="background: linear-gradient(135deg, #5a8da9, #47738e);">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  document.getElementById('confirm-cancel').addEventListener('click', () => {
+    overlay.remove();
+  });
+
+  document.getElementById('confirm-reset').addEventListener('click', async () => {
+    const confirmBtn = document.getElementById('confirm-reset');
+    confirmBtn.innerHTML = '<span class="animate-pulse">Refazendo...</span>';
+    confirmBtn.disabled = true;
+
+    // Reset all progress in memory
+    Object.keys(userProgress).forEach(day => {
+      userProgress[day].completed = false;
+      userProgress[day].action_done = false;
+      userProgress[day].completed_at = "";
+    });
+
+    // Save to localStorage
+    saveProgress();
+    overlay.remove();
+
+    showToast(`Devocional refazido! Todos os dias foram resetados 🔄`, 'success');
+    updateProgressUI();
+    renderDaysGrid();
+    renderDaysGridDevotional();
+  });
+
+  // Close on overlay click
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.remove();
+  });
+});
+
+// =====================================================
+// NAVIGATION - PREV & NEXT
+// =====================================================
+document.getElementById('btn-prev').addEventListener('click', () => {
+  if (currentDay > 1) openDay(currentDay - 1);
+});
+
+document.getElementById('btn-next').addEventListener('click', () => {
+  if (currentDay >= 31) return;
+  
+  if (!canAccessDay(currentDay + 1)) {
+    showToast(`Complete o Dia ${currentDay} antes de avançar! 📖`, 'warning');
+    return;
+  }
+  
+  openDay(currentDay + 1);
+});
+
+// =====================================================
+// TOUCH SWIPE for card navigation
+// =====================================================
+let touchStartX = 0;
+document.getElementById('screen-card').addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+document.getElementById('screen-card').addEventListener('touchend', (e) => {
+  const diff = e.changedTouches[0].screenX - touchStartX;
+  if (Math.abs(diff) > 60) {
+    if (diff > 0 && currentDay > 1) openDay(currentDay - 1);
+    else if (diff < 0 && currentDay < 31) openDay(currentDay + 1);
+  }
+}, { passive: true });
+
+// =====================================================
+// INITIALIZATION SEQUENCE
+// =====================================================
+loadProgress();
+applyConfig(defaultConfig);
+updateProgressUI();
+renderDaysGrid();
+renderDaysGridDevotional();
+
+if (window.lucide) {
+  lucide.createIcons();
+}
+  </script>
+ </body>
+</html>
